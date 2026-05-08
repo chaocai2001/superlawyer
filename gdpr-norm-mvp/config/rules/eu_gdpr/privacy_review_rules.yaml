@@ -1,0 +1,116 @@
+rules:
+  - id: gdpr_001
+    title: 必须说明处理个人数据的目的
+    jurisdiction: EU
+    category: purpose_limitation
+    normalized_rule: GDPR 要求控制者明确说明个人数据处理目的，并避免使用过度宽泛或模糊的目的描述。
+    prohibited_patterns:
+      - for any purpose
+      - 用于任何目的
+      - 包括但不限于所有商业目的
+      - 我们可自行决定任何用途
+    required_requirements:
+      - processing purpose
+    replacement_examples:
+      processing purpose: We process personal data solely to provide the feature, maintain account security, and comply with legal obligations.
+      for any purpose: solely for providing the feature, maintaining security, and complying with legal obligations
+    generic_replacement: solely for providing the feature, maintaining security, and complying with legal obligations
+    severity: high
+    remediation_guidance: 将处理目的改写为具体、明确、可理解的业务目的描述。
+  - id: gdpr_002
+    title: 必须说明合法性基础
+    jurisdiction: EU
+    category: lawful_basis
+    normalized_rule: GDPR 第6条要求说明处理个人数据的合法性基础，例如同意、合同履行、法定义务、合法利益等。
+    prohibited_patterns:
+      - 无需说明法律基础
+      - 默认视为已同意
+      - 自动视为授权
+      - automatically deemed to have consented
+      - no lawful basis described
+    required_requirements:
+      - lawful basis
+    replacement_examples:
+      lawful basis: Our lawful basis is contract performance for core feature delivery and legitimate interests for security monitoring.
+      automatically deemed to have consented: users will be informed in advance and, where required, explicit consent will be collected before processing begins
+    generic_replacement: Our lawful basis is contract performance for feature delivery and legitimate interests for security and fraud prevention.
+    severity: high
+    remediation_guidance: 明确写明每类处理对应的 lawful basis，并避免默认同意或泛化授权表述。
+  - id: gdpr_003
+    title: 必须说明数据主体权利
+    jurisdiction: EU
+    category: data_subject_rights
+    normalized_rule: GDPR 要求告知数据主体享有访问、更正、删除、限制处理、可携带和反对等权利。
+    prohibited_patterns:
+      - 不接受删除请求
+      - 用户无权反对处理
+      - 无法访问自己的数据
+      - users cannot object
+    required_requirements:
+      - right of access
+      - right to erasure
+      - right to object
+    replacement_examples:
+      right of access: Data subjects may request access to their personal data at any time.
+      right to erasure: Data subjects may request deletion where the GDPR conditions are met.
+      right to object: Data subjects may object to processing based on legitimate interests.
+      users cannot object: users may object to processing based on legitimate interests and may exercise their rights through the privacy contact channel
+    generic_replacement: Data subjects may exercise their GDPR rights by contacting the privacy team.
+    severity: high
+    remediation_guidance: 补充数据主体权利说明，并提供行权方式或联系渠道。
+  - id: gdpr_004
+    title: 必须说明保存期限或保存标准
+    jurisdiction: EU
+    category: retention
+    normalized_rule: GDPR 要求说明个人数据保存期限，或在无法明确期限时说明确定期限的标准。
+    prohibited_patterns:
+      - 永久保存
+      - 无限期保存
+      - 永不删除
+      - keep data permanently
+    required_requirements:
+      - retention period
+    replacement_examples:
+      retention period: Personal data is retained for the period necessary to provide the service and meet legal retention obligations.
+      keep data permanently: retain data only for the period necessary for the stated purposes and legal obligations
+    generic_replacement: retain personal data only for the duration necessary for the stated purpose and legal retention duties
+    severity: medium
+    remediation_guidance: 写明明确保存期限，或说明与业务/法定义务相关的 retention criteria。
+  - id: gdpr_005
+    title: 涉及国际传输时应说明传输依据
+    jurisdiction: EU
+    category: international_transfer
+    normalized_rule: 若个人数据传输至 EEA 以外，应说明传输目的地及适用的保障机制，如 adequacy decision 或 SCCs。
+    prohibited_patterns:
+      - 全球任意共享
+      - 可传输至任何国家而无需保障
+      - 无需说明跨境传输安排
+      - share it globally without safeguards
+      - globally with any affiliate or partner without safeguards
+    required_requirements:
+      - international transfer safeguard
+    replacement_examples:
+      international transfer safeguard: Where data is transferred outside the EEA, we rely on adequacy decisions or Standard Contractual Clauses.
+      share it globally without safeguards: share data outside the EEA only where an adequacy decision or Standard Contractual Clauses are in place
+    generic_replacement: transfer data outside the EEA only under adequacy decisions or Standard Contractual Clauses
+    severity: high
+    remediation_guidance: 补充国际传输目的地和 safeguard 机制说明，例如 adequacy decision 或 SCCs。
+  - id: gdpr_006
+    title: 不得对敏感个人数据处理作模糊表述
+    jurisdiction: EU
+    category: special_category_data
+    normalized_rule: 若涉及健康、生物识别、宗教等特殊类别数据，应明确说明处理条件及额外保护措施。
+    prohibited_patterns:
+      - 任意处理健康数据
+      - 可自由使用生物识别信息
+      - 敏感数据默认可用
+      - health information for any purpose
+      - may be freely used by internal teams
+    required_requirements:
+      - special category condition
+    replacement_examples:
+      special category condition: Special category data is processed only where an Article 9 condition applies and with additional safeguards.
+      health information for any purpose: health information is processed only where strictly necessary, under an Article 9 condition, and with enhanced safeguards
+    generic_replacement: process special category data only where an Article 9 condition applies and with additional safeguards
+    severity: high
+    remediation_guidance: 明确说明 Article 9 条件、处理必要性及额外技术和组织保护措施。
